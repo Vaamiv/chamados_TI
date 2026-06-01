@@ -1,0 +1,185 @@
+SISTEMA DE CHAMADOS DE TI - COMO RODAR O PROJETO
+================================================
+
+Banco usado:
+------------
+O projeto usa SQLite com Prisma ORM.
+Nao usa MySQL.
+
+O SQLite cria um arquivo local de banco dentro da pasta da API.
+Voce nao precisa instalar servidor de banco de dados.
+
+
+1. EXTRAIR O ZIP
+----------------
+Extraia o arquivo:
+
+sistema-chamados-ti.zip
+
+Entre na pasta extraida:
+
+cd caminho\para\chamados-ti
+
+A estrutura deve ficar assim:
+
+chamados-ti
+├── api
+├── frontend
+├── README.md
+├── INSTRUCOES_RODAR_PROJETO.txt
+└── .gitignore
+
+
+2. RODAR A API
+--------------
+Abra um terminal na pasta do projeto e rode:
+
+cd api
+npm install
+copy .env.example .env
+npx prisma generate
+npx prisma migrate dev
+npm run seed
+npm run dev
+
+A API deve rodar em:
+
+http://localhost:3001
+
+Teste rapido da API no navegador:
+
+http://localhost:3001/api/health
+
+Se a porta 3001 estiver ocupada, edite o arquivo:
+
+api\.env
+
+Troque:
+
+PORT=3001
+
+por exemplo:
+
+PORT=3011
+
+Nesse caso, ajuste tambem o arquivo frontend\.env para apontar para a nova porta:
+
+VITE_API_URL=http://localhost:3011/api
+
+
+3. RODAR O FRONT-END
+--------------------
+Abra outro terminal e rode:
+
+cd frontend
+npm install
+copy .env.example .env
+npm run dev
+
+O front-end deve rodar em:
+
+http://localhost:5173
+
+Abra esse link no navegador.
+
+
+4. LOGIN ADMINISTRADOR
+----------------------
+Depois de rodar:
+
+npm run seed
+
+o sistema cria o administrador inicial:
+
+E-mail: admin@chamados-ti.com
+Senha: admin123
+
+Use esse login para acessar a tela Administracao.
+
+
+5. RODAR TESTES DA API
+----------------------
+Em um terminal, rode:
+
+cd api
+npm test
+
+Isso roda os testes automatizados da API com Jest e Supertest.
+
+
+6. RODAR TESTES CYPRESS DO FRONT-END
+------------------------------------
+Primeiro deixe a API e o front-end rodando.
+
+Depois abra um terceiro terminal e rode:
+
+cd frontend
+npm run test:e2e
+
+Isso roda os testes Cypress em modo automatico.
+
+Se quiser abrir a interface visual do Cypress:
+
+cd frontend
+npx cypress open
+
+Na janela do Cypress:
+
+1. Escolha E2E Testing.
+2. Escolha um navegador.
+3. Clique no teste:
+
+tickets.cy.js
+
+
+7. RESUMO RAPIDO DE FUNCIONAMENTO
+----------------------------------
+Terminal 1 - API:
+
+cd api
+npm install
+copy .env.example .env
+npx prisma generate
+npx prisma migrate dev
+npm run seed
+npm run dev
+
+Terminal 2 - Front-end:
+
+cd frontend
+npm install
+copy .env.example .env
+npm run dev
+
+Navegador:
+
+http://localhost:5173
+
+Testes da API:
+
+cd api
+npm test
+
+Testes Cypress:
+
+cd frontend
+npm run test:e2e
+
+
+8. OBSERVACAO SOBRE WINDOWS E PRISMA
+------------------------------------
+Se aparecer erro dizendo que o Prisma foi gerado para Linux em vez de Windows,
+rode dentro da pasta api:
+
+rd /s /q node_modules
+del package-lock.json
+npm install
+npx prisma generate
+npx prisma migrate dev
+npm run seed
+npm run dev
+
+Se estiver usando PowerShell e o comando del nao funcionar, use:
+
+Remove-Item package-lock.json
+

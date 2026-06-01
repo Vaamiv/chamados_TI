@@ -1,0 +1,27 @@
+{
+  "name": "sistema-chamados-ti-frontend",
+  "version": "1.0.0",
+  "description": "Front-end React para o Sistema de Chamados de TI.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:e2e": "cypress run",
+    "cypress:open": "cypress open"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.5.0",
+    "axios": "^1.9.0",
+    "bootstrap": "^5.3.6",
+    "react": "^19.1.0",
+    "react-bootstrap": "^2.10.10",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.0"
+  },
+  "devDependencies": {
+    "cypress": "^14.3.3",
+    "vite": "^6.3.5"
+  }
+}
